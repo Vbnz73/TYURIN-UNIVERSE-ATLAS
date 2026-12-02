@@ -41,7 +41,13 @@
         <p id="viewNotice" class="notice">Схема условная, не в масштабе. Положение объектов — ориентировочное.</p>
       </div>
       <div class="svg-container" id="svgContainer">
-        <svg id="mapSvg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Условная схема локаций TYURIN UNIVERSE"></svg>
+        <div class="map-controls" aria-label="Управление масштабом карты">
+          <button id="btnZoomIn" type="button" aria-label="Приблизить" title="Приблизить">+</button>
+          <button id="btnZoomOut" type="button" aria-label="Отдалить" title="Отдалить">−</button>
+          <button id="btnZoomReset" type="button" aria-label="Сбросить масштаб" title="Сбросить масштаб">Сброс</button>
+        </div>
+        <div class="map-hint">Колесо мыши — масштаб · Перетаскивание — перемещение</div>
+        <svg id="mapSvg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Условная схема локаций TYURIN UNIVERSE"></svg>
       </div>
     </section>
 
