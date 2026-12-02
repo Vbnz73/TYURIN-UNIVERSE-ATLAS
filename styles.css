@@ -527,3 +527,8 @@ input[type="search"]:focus {
   header .shell { align-items: stretch; }
   .loc-list { max-height: 40vh; }
 }
+
+
+/* Entry point to the experimental 3D atlas */
+.btn-3d{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;padding:10px 15px;border:1px solid rgba(87,190,205,.42);border-radius:7px;background:linear-gradient(135deg,#173746,#14283b);color:#b9f0f1;text-decoration:none;font-size:12px;font-weight:650;letter-spacing:.02em;transition:background .2s,border-color .2s}.btn-3d:hover{background:#205064;border-color:#70d9e5}
+@media(max-width:700px){.btn-3d{font-size:10px;padding:8px 10px}}
