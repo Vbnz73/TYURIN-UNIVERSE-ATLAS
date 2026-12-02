@@ -59,7 +59,8 @@
   </div>
 
 
-  <script id="embedded-locations" type="application/json">{
+  <script id="embedded-locations" type="application/json">
+{
   "version": "1.0-public",
   "locations": [
     {
@@ -70,8 +71,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.35,
-          "y": 0.269
+          "x": 0.3854,
+          "y": 0.337
         },
         "positionKind": "schematic"
       },
@@ -91,8 +92,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.365,
-          "y": 0.308
+          "x": 0.404,
+          "y": 0.316
         },
         "positionKind": "schematic"
       },
@@ -111,8 +112,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.242,
-          "y": 0.481
+          "x": 0.374,
+          "y": 0.573
         },
         "positionKind": "schematic"
       },
@@ -127,8 +128,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.242,
-          "y": 0.365
+          "x": 0.392,
+          "y": 0.593
         },
         "positionKind": "schematic"
       },
@@ -148,8 +149,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.215,
-          "y": 0.635
+          "x": 0.352,
+          "y": 0.608
         },
         "positionKind": "schematic"
       },
@@ -168,8 +169,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.117,
-          "y": 0.481
+          "x": 0.544,
+          "y": 0.438
         },
         "positionKind": "schematic"
       },
@@ -184,8 +185,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.117,
-          "y": 0.365
+          "x": 0.558,
+          "y": 0.462
         },
         "positionKind": "schematic"
       },
@@ -213,8 +214,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.1,
-          "y": 0.596
+          "x": 0.565,
+          "y": 0.405
         },
         "positionKind": "schematic"
       },
@@ -234,8 +235,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.134,
-          "y": 0.596
+          "x": 0.52,
+          "y": 0.405
         },
         "positionKind": "schematic"
       },
@@ -269,8 +270,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.417,
-          "y": 0.654
+          "x": 0.3854,
+          "y": 0.663
         },
         "positionKind": "schematic"
       },
@@ -284,8 +285,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.483,
-          "y": 0.5
+          "x": 0.414,
+          "y": 0.684
         },
         "positionKind": "schematic"
       },
@@ -313,8 +314,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.45,
-          "y": 0.596
+          "x": 0.434,
+          "y": 0.662
         },
         "positionKind": "schematic"
       },
@@ -334,8 +335,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.52,
-          "y": 0.596
+          "x": 0.398,
+          "y": 0.707
         },
         "positionKind": "schematic"
       },
@@ -354,8 +355,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.583,
-          "y": 0.481
+          "x": 0.756,
+          "y": 0.351
         },
         "positionKind": "schematic"
       },
@@ -503,8 +504,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.733,
-          "y": 0.481
+          "x": 0.132,
+          "y": 0.645
         },
         "positionKind": "schematic"
       },
@@ -581,9 +582,51 @@
           "label": "Связанный объект"
         }
       ]
+    },
+    {
+      "id": "earth",
+      "name": "Земля",
+      "type": "celestial_body",
+      "region": "Земля",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.603,
+          "y": 0.45
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "earth_12",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "earth_12",
+      "name": "«Земля-12»",
+      "type": "settlement_or_zone",
+      "parentId": "earth",
+      "region": "Земля / закрытая зона",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.637,
+          "y": 0.466
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "earth",
+          "label": "Связанный объект"
+        }
+      ]
     }
   ]
-}</script>
+}
+</script>
   <script src="app.js"></script>
 </body>
 </html>
