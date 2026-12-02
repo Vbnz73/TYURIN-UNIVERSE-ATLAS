@@ -9,8 +9,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.401,
-          "y": 0.354
+          "x": 0.3854,
+          "y": 0.337
         },
         "positionKind": "schematic"
       },
@@ -30,8 +30,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.42,
-          "y": 0.334
+          "x": 0.404,
+          "y": 0.316
         },
         "positionKind": "schematic"
       },
@@ -208,8 +208,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.401,
-          "y": 0.646
+          "x": 0.3854,
+          "y": 0.663
         },
         "positionKind": "schematic"
       },
@@ -223,8 +223,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.43,
-          "y": 0.667
+          "x": 0.414,
+          "y": 0.684
         },
         "positionKind": "schematic"
       },
@@ -252,8 +252,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.45,
-          "y": 0.645
+          "x": 0.434,
+          "y": 0.662
         },
         "positionKind": "schematic"
       },
@@ -273,8 +273,8 @@
       "map": {
         "view": "solar_system",
         "position": {
-          "x": 0.414,
-          "y": 0.69
+          "x": 0.398,
+          "y": 0.707
         },
         "positionKind": "schematic"
       },
