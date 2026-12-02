@@ -271,7 +271,9 @@ svg {
   background: #090c14;
 }
 
-.marker { cursor: pointer; }
+.marker { cursor: pointer; pointer-events: all; }
+.marker > * { pointer-events: all; }
+#mapSvg { pointer-events: auto; touch-action: manipulation; }
 .marker:hover { filter: drop-shadow(0 0 8px var(--accent)); }
 .marker.selected {
   stroke: #ffffff;
