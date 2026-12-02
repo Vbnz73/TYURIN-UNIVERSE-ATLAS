@@ -347,6 +347,15 @@ function drawMarker(svg, loc) {
   if (selectedId === loc.id) g.classList.add('selected');
   if (!matchesFilters(loc)) g.classList.add('faded');
 
+  // Увеличенная прозрачная область нажатия: маркер удобно выбирать мышью и касанием.
+  const hitArea = document.createElementNS(SVG_NS, 'circle');
+  hitArea.setAttribute('cx', '0');
+  hitArea.setAttribute('cy', '0');
+  hitArea.setAttribute('r', '18');
+  hitArea.setAttribute('fill', 'transparent');
+  hitArea.setAttribute('pointer-events', 'all');
+  g.appendChild(hitArea);
+
   const typeColor = TYPE_COLORS[loc.type] || 'var(--text-2)';
   const shape = document.createElementNS(SVG_NS, 'path');
   let d = '';
@@ -391,7 +400,6 @@ function drawMarker(svg, loc) {
   shape.style.setProperty('stroke', stroke);
   shape.style.setProperty('stroke-width', strokeWidth);
   if (dash) shape.setAttribute('stroke-dasharray', dash);
-  shape.setAttribute('pointer-events', 'none');
   g.appendChild(shape);
 
   const label = document.createElementNS(SVG_NS, 'text');
@@ -401,7 +409,6 @@ function drawMarker(svg, loc) {
   label.style.setProperty('fill', 'var(--text)');
   label.style.setProperty('font-size', '10');
   label.style.setProperty('font-weight', '700');
-  label.style.setProperty('pointer-events', 'none');
   label.textContent = loc.name;
   g.appendChild(label);
 
