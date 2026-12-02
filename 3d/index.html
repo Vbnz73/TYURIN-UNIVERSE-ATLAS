@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TYURIN UNIVERSE — 3D Атлас</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div id="scene"></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html">TYURIN UNIVERSE <span> / 3D АТЛАС</span></a>
+    <nav id="breadcrumbs" aria-label="Путь навигации"><button data-level="solar">Солнечная система</button></nav>
+    <div class="top-actions"><a href="../index.html">Старая карта</a><button id="resetView" title="Вернуться к общему виду">Общий вид</button></div>
+  </header>
+  <main>
+    <section class="intro" id="intro">
+      <div class="eyebrow">ИНТЕРАКТИВНОЕ ИССЛЕДОВАНИЕ</div>
+      <h1 id="viewTitle">Солнечная система</h1>
+      <p id="viewSubtitle">Выберите планету, чтобы приблизиться и исследовать её систему.</p>
+    </section>
+    <aside class="object-panel">
+      <div class="panel-top"><span>АТЛАС ОБЪЕКТОВ</span><span id="objectCount">—</span></div>
+      <input id="search" type="search" placeholder="Найти объект…">
+      <div id="objectList" class="object-list"></div>
+      <div class="panel-note">Схема условная, не в масштабе. Положение объектов не является астрономической координатной картой.</div>
+    </aside>
+    <aside class="detail-panel" id="detailPanel">
+      <button id="closeDetail" class="close" aria-label="Закрыть">×</button>
+      <div class="detail-kicker" id="detailType">ОБЪЕКТ АТЛАСА</div>
+      <h2 id="detailName">Выберите объект</h2>
+      <p id="detailRegion"></p>
+      <div class="detail-rule"></div>
+      <p id="detailDescription">Нажмите на небесное тело или выберите объект в списке.</p>
+      <div id="childObjects"></div>
+      <button id="zoomSelected" class="primary" hidden>Приблизить объект</button>
+    </aside>
+  </main>
+  <div class="bottom-hint"><span class="dot"></span> Перетаскивание — вращение камеры <span>·</span> Колесо — масштаб <span>·</span> Нажмите на объект для выбора</div>
+  <div id="loading" class="loading">Подготавливаем звёздную карту…</div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
