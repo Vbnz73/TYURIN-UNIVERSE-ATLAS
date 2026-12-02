@@ -108,6 +108,14 @@ function loadData() {
 }
 
 function init() {
+  // Единый обработчик на SVG: выбор работает при нажатии на маркер,
+  // его фигуру, подпись или прозрачную область попадания.
+  els.svg.addEventListener('click', (event) => {
+    const marker = event.target.closest && event.target.closest('g.marker');
+    if (marker && els.svg.contains(marker) && marker.dataset.id) {
+      selectLocation(marker.dataset.id);
+    }
+  });
   loadData();
 }
 
@@ -343,6 +351,7 @@ function drawMarker(svg, loc) {
   const g = document.createElementNS(SVG_NS, 'g');
   g.setAttribute('transform', 'translate(' + cx + ',' + cy + ')');
   g.classList.add('marker');
+  g.setAttribute('pointer-events', 'all');
   g.dataset.id = loc.id;
   if (selectedId === loc.id) g.classList.add('selected');
   if (!matchesFilters(loc)) g.classList.add('faded');
@@ -352,7 +361,7 @@ function drawMarker(svg, loc) {
   hitArea.setAttribute('cx', '0');
   hitArea.setAttribute('cy', '0');
   hitArea.setAttribute('r', '18');
-  hitArea.setAttribute('fill', 'transparent');
+  hitArea.setAttribute('fill', 'rgba(255,255,255,0.001)');
   hitArea.setAttribute('pointer-events', 'all');
   g.appendChild(hitArea);
 
@@ -412,7 +421,6 @@ function drawMarker(svg, loc) {
   label.textContent = loc.name;
   g.appendChild(label);
 
-  g.addEventListener('click', () => selectLocation(loc.id));
   g.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') selectLocation(loc.id);
   });
