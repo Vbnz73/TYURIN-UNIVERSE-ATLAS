@@ -52,6 +52,12 @@ let currentView = 'solar_system';
 let selectedId = null;
 let searchQuery = '';
 let activeTypes = new Set();
+let mapViewport = null;
+let mapScale = 1;
+let mapX = 0;
+let mapY = 0;
+let panPointer = null;
+let suppressMapClick = false;
 
 const els = {
   svg: document.getElementById('mapSvg'),
@@ -66,7 +72,10 @@ const els = {
   btnCloseCard: document.getElementById('btnCloseCard'),
   inpSearch: document.getElementById('inpSearch'),
   chipFilter: document.getElementById('chipFilter'),
-  btnClearFilter: document.getElementById('btnClearFilter')
+  btnClearFilter: document.getElementById('btnClearFilter'),
+  btnZoomIn: document.getElementById('btnZoomIn'),
+  btnZoomOut: document.getElementById('btnZoomOut'),
+  btnZoomReset: document.getElementById('btnZoomReset')
 };
 
 function escapeHtml(text) {
@@ -142,10 +151,51 @@ function init() {
     return false;
   };
 
-  els.svg.addEventListener('click', activateMarkerFromEvent);
-  els.svg.addEventListener('pointerup', (event) => {
-    if (event.pointerType === 'touch') activateMarkerFromEvent(event);
+  els.svg.addEventListener('click', (event) => {
+    if (suppressMapClick) {
+      suppressMapClick = false;
+      event.preventDefault();
+      return;
+    }
+    activateMarkerFromEvent(event);
   });
+
+  // Перемещение карты начинается только на свободном фоне, не на маркере.
+  els.svg.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || (event.target.closest && event.target.closest('.marker'))) return;
+    const point = svgPointFromEvent(event);
+    if (!point) return;
+    panPointer = { id: event.pointerId, x: point.x, y: point.y, moved: false };
+    els.svg.setPointerCapture(event.pointerId);
+  });
+  els.svg.addEventListener('pointermove', (event) => {
+    if (!panPointer || panPointer.id !== event.pointerId) return;
+    const point = svgPointFromEvent(event);
+    if (!point) return;
+    const dx = point.x - panPointer.x;
+    const dy = point.y - panPointer.y;
+    if (Math.abs(dx) + Math.abs(dy) > 1) panPointer.moved = true;
+    mapX += dx;
+    mapY += dy;
+    panPointer.x = point.x;
+    panPointer.y = point.y;
+    applyMapTransform();
+  });
+  const finishPan = (event) => {
+    if (!panPointer || panPointer.id !== event.pointerId) return;
+    if (panPointer.moved) suppressMapClick = true;
+    panPointer = null;
+  };
+  els.svg.addEventListener('pointerup', finishPan);
+  els.svg.addEventListener('pointercancel', finishPan);
+  els.svg.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    zoomAt(event.deltaY < 0 ? 1.15 : 1 / 1.15, event);
+  }, { passive: false });
+
+  els.btnZoomIn.addEventListener('click', () => zoomAt(1.25));
+  els.btnZoomOut.addEventListener('click', () => zoomAt(1 / 1.25));
+  els.btnZoomReset.addEventListener('click', resetMapView);
   loadData();
 }
 
@@ -267,41 +317,84 @@ function renderList() {
 }
 
 function renderMap(view) {
+  const changedView = currentView !== view;
   currentView = view;
+  if (changedView) resetMapView();
   els.svg.innerHTML = '';
-  els.svg.setAttribute('viewBox', view === 'jupiter' ? '0 0 1000 600' : '0 0 1200 520');
+  els.svg.setAttribute('viewBox', view === 'jupiter' ? '0 0 1000 700' : '0 0 1200 760');
+  mapViewport = document.createElementNS(SVG_NS, 'g');
+  mapViewport.setAttribute('id', 'mapViewport');
+  els.svg.appendChild(mapViewport);
   els.viewTitle.textContent = view === 'jupiter' ? 'Увеличенная схема — система Юпитера' : 'Схема Солнечной системы';
-  els.viewNotice.textContent = 'Схема условная, не в масштабе. Положение объектов — ориентировочное.';
+  els.viewNotice.textContent = 'Схема условная, не в масштабе. Положение объектов — ориентировочное. Используйте колесо мыши для масштаба и перетаскивание для перемещения.';
 
-  if (view === 'solar_system') drawSolarSystem(els.svg);
-  else if (view === 'jupiter') drawJupiter(els.svg);
+  if (view === 'solar_system') drawSolarSystem(mapViewport);
+  else if (view === 'jupiter') drawJupiter(mapViewport);
+  applyMapTransform();
+}
+
+function svgPointFromEvent(event) {
+  const matrix = els.svg.getScreenCTM();
+  if (!matrix) return null;
+  const point = els.svg.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  return point.matrixTransform(matrix.inverse());
+}
+
+function applyMapTransform() {
+  if (mapViewport) mapViewport.setAttribute('transform', `translate(${mapX} ${mapY}) scale(${mapScale})`);
+  els.svg.style.cursor = panPointer ? 'grabbing' : 'grab';
+}
+
+function zoomAt(factor, event = null) {
+  if (!mapViewport) return;
+  const point = event ? svgPointFromEvent(event) : {
+    x: els.svg.viewBox.baseVal.x + els.svg.viewBox.baseVal.width / 2,
+    y: els.svg.viewBox.baseVal.y + els.svg.viewBox.baseVal.height / 2
+  };
+  if (!point) return;
+  const next = Math.max(0.55, Math.min(4, mapScale * factor));
+  const ratio = next / mapScale;
+  mapX = point.x - (point.x - mapX) * ratio;
+  mapY = point.y - (point.y - mapY) * ratio;
+  mapScale = next;
+  applyMapTransform();
+}
+
+function resetMapView() {
+  mapScale = 1;
+  mapX = 0;
+  mapY = 0;
+  applyMapTransform();
 }
 
 function drawSolarSystem(svg) {
-  const cx = 600, cy = 260;
+  const cx = 600, cy = 380;
 
   const sun = document.createElementNS(SVG_NS, 'circle');
   sun.setAttribute('cx', cx);
   sun.setAttribute('cy', cy);
-  sun.setAttribute('r', 14);
+  sun.setAttribute('r', 25);
   sun.setAttribute('class', 'sun');
   svg.appendChild(sun);
 
   const sunLabel = document.createElementNS(SVG_NS, 'text');
   sunLabel.setAttribute('x', cx);
-  sunLabel.setAttribute('y', cy - 24);
+  sunLabel.setAttribute('y', cy - 38);
   sunLabel.setAttribute('text-anchor', 'middle');
   sunLabel.style.setProperty('fill', 'var(--text-2)');
-  sunLabel.style.setProperty('font-size', '11');
+  sunLabel.style.setProperty('font-size', '18');
   sunLabel.style.setProperty('font-weight', '700');
   sunLabel.textContent = 'Солнце';
   svg.appendChild(sunLabel);
 
-  [120, 240, 360, 520, 660].forEach((r) => {
-    const ring = document.createElementNS(SVG_NS, 'circle');
+  [105, 185, 275, 375, 485].forEach((r) => {
+    const ring = document.createElementNS(SVG_NS, 'ellipse');
     ring.setAttribute('cx', cx);
     ring.setAttribute('cy', cy);
-    ring.setAttribute('r', r);
+    ring.setAttribute('rx', r);
+    ring.setAttribute('ry', r * 0.52);
     ring.setAttribute('fill', 'none');
     ring.setAttribute('stroke', 'var(--border)');
     ring.setAttribute('stroke-dasharray', '3,3');
@@ -309,12 +402,12 @@ function drawSolarSystem(svg) {
     svg.appendChild(ring);
   });
 
-  drawMapText(svg, 140, 275, 'Меркурий', false);
-  drawMapText(svg, 290, 295, 'Марс', false);
-  drawMapText(svg, 480, 100, 'Астероидный пояс', false);
-  drawMapText(svg, 700, 295, 'Юпитер', false);
-  drawMapText(svg, 880, 295, 'Сатурн', false);
-  drawMapText(svg, 1100, 105, 'Сетевые и психические области (нематериальные)', false);
+  drawMapText(svg, 150, 610, 'Меркурий', false);
+  drawMapText(svg, 290, 610, 'Марс', false);
+  drawMapText(svg, 480, 120, 'Астероидный пояс', false);
+  drawMapText(svg, 700, 610, 'Юпитер', false);
+  drawMapText(svg, 880, 610, 'Сатурн', false);
+  drawMapText(svg, 1040, 120, 'Сетевые и психические области', false);
 
   visibleLocations()
     .filter((l) => l.map && l.map.view === 'solar_system')
@@ -322,12 +415,12 @@ function drawSolarSystem(svg) {
 }
 
 function drawJupiter(svg) {
-  const cx = 500, cy = 300;
+  const cx = 500, cy = 350;
 
   const jupiter = document.createElementNS(SVG_NS, 'circle');
   jupiter.setAttribute('cx', cx);
   jupiter.setAttribute('cy', cy);
-  jupiter.setAttribute('r', 52);
+  jupiter.setAttribute('r', 72);
   jupiter.style.setProperty('fill', 'var(--type-celestial)');
   jupiter.style.setProperty('opacity', '0.85');
   svg.appendChild(jupiter);
@@ -342,11 +435,12 @@ function drawJupiter(svg) {
   jLabel.textContent = 'Юпитер';
   svg.appendChild(jLabel);
 
-  [150, 300, 450].forEach((r) => {
-    const ring = document.createElementNS(SVG_NS, 'circle');
+  [150, 285, 420].forEach((r) => {
+    const ring = document.createElementNS(SVG_NS, 'ellipse');
     ring.setAttribute('cx', cx);
     ring.setAttribute('cy', cy);
-    ring.setAttribute('r', r);
+    ring.setAttribute('rx', r);
+    ring.setAttribute('ry', r * 0.55);
     ring.setAttribute('fill', 'none');
     ring.setAttribute('stroke', 'var(--border)');
     ring.setAttribute('stroke-dasharray', '3,3');
@@ -354,7 +448,7 @@ function drawJupiter(svg) {
     svg.appendChild(ring);
   });
 
-  drawMapText(svg, 500, 575, 'Положение станции «Медузы» условное — точка в романе не установлена', true);
+  drawMapText(svg, 500, 660, 'Положение станции «Медузы» условное — точка в романе не установлена', true);
 
   visibleLocations()
     .filter((l) => l.map && l.map.view === 'jupiter')
@@ -367,7 +461,7 @@ function drawMapText(svg, x, y, text, small = false) {
   t.setAttribute('y', y);
   t.setAttribute('text-anchor', 'middle');
   t.style.setProperty('fill', 'var(--text-2)');
-  t.style.setProperty('font-size', small ? '10' : '12');
+  t.style.setProperty('font-size', small ? '13' : '17');
   t.style.setProperty('font-weight', '600');
   t.textContent = text;
   svg.appendChild(t);
@@ -390,7 +484,7 @@ function drawMarker(svg, loc) {
   const hitArea = document.createElementNS(SVG_NS, 'circle');
   hitArea.setAttribute('cx', '0');
   hitArea.setAttribute('cy', '0');
-  hitArea.setAttribute('r', '18');
+  hitArea.setAttribute('r', '25');
   hitArea.setAttribute('fill', 'rgba(255,255,255,0.001)');
   hitArea.setAttribute('pointer-events', 'all');
   g.appendChild(hitArea);
@@ -405,26 +499,26 @@ function drawMarker(svg, loc) {
 
   switch (loc.type) {
     case 'celestial_body':
-      d = 'M0,-9 A9,9 0 1,1 0,9 A9,9 0 1,1 0,-9';
+      d = 'M0,-13 A13,13 0 1,1 0,13 A13,13 0 1,1 0,-13';
       break;
     case 'settlement_or_zone':
-      d = 'M-8,-8 L8,-8 L8,8 L-8,8 Z';
+      d = 'M-12,-12 L12,-12 L12,12 L-12,12 Z';
       break;
     case 'station_or_ship':
-      d = 'M0,-9 L9,0 L0,9 L-9,0 Z';
+      d = 'M0,-13 L13,0 L0,13 L-13,0 Z';
       break;
     case 'sector_or_cluster':
-      d = 'M0,-9 L7.8,-4.5 L7.8,4.5 L0,9 L-7.8,4.5 L-7.8,-4.5 Z';
+      d = 'M0,-13 L11,-6.5 L11,6.5 L0,13 L-11,6.5 L-11,-6.5 Z';
       break;
     case 'network_or_psychic_object':
-      d = 'M0,-9 A9,9 0 1,1 0,9 A9,9 0 1,1 0,-9';
+      d = 'M0,-13 A13,13 0 1,1 0,13 A13,13 0 1,1 0,-13';
       fill = 'none';
       stroke = typeColor;
       strokeWidth = '1.6';
       dash = '4,2';
       break;
     case 'plan_or_hypothesis':
-      d = 'M0,-10 A10,10 0 1,1 0,10 A10,10 0 1,1 0,-10';
+      d = 'M0,-14 A14,14 0 1,1 0,14 A14,14 0 1,1 0,-14';
       fill = 'none';
       stroke = typeColor;
       strokeWidth = '2';
@@ -443,10 +537,10 @@ function drawMarker(svg, loc) {
 
   const label = document.createElementNS(SVG_NS, 'text');
   label.setAttribute('x', 0);
-  label.setAttribute('y', loc.type === 'celestial_body' ? 24 : 18);
+  label.setAttribute('y', loc.type === 'celestial_body' ? 32 : 28);
   label.setAttribute('text-anchor', 'middle');
   label.style.setProperty('fill', 'var(--text)');
-  label.style.setProperty('font-size', '10');
+  label.style.setProperty('font-size', '15');
   label.style.setProperty('font-weight', '700');
   label.textContent = loc.name;
   g.appendChild(label);
