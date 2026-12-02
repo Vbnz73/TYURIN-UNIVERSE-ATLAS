@@ -1,0 +1,551 @@
+{
+  "version": "1.0-public",
+  "locations": [
+    {
+      "id": "gaspra",
+      "name": "Гаспра",
+      "type": "celestial_body",
+      "region": "Астероидный пояс",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.35,
+          "y": 0.269
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "michurinsk",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "michurinsk",
+      "name": "«Мичуринск»",
+      "type": "settlement_or_zone",
+      "parentId": "gaspra",
+      "region": "Астероидный пояс / Гаспра",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.365,
+          "y": 0.308
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "gaspra",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "mars",
+      "name": "Марс",
+      "type": "celestial_body",
+      "region": "Марс",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.242,
+          "y": 0.481
+        },
+        "positionKind": "schematic"
+      },
+      "relations": []
+    },
+    {
+      "id": "svobodobratsk",
+      "name": "Свободобратск",
+      "type": "settlement_or_zone",
+      "parentId": "mars",
+      "region": "Марс / район горы Олимп",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.242,
+          "y": 0.365
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "mars",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "mars_tunnels",
+      "name": "Марсианские тоннели / производственные пространства",
+      "type": "sector_or_cluster",
+      "parentId": "mars",
+      "region": "Марс / подземье",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.215,
+          "y": 0.635
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "mars",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "mercury",
+      "name": "Меркурий",
+      "type": "celestial_body",
+      "region": "Меркурий",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.117,
+          "y": 0.481
+        },
+        "positionKind": "schematic"
+      },
+      "relations": []
+    },
+    {
+      "id": "mirny",
+      "name": "«Мирный»",
+      "type": "settlement_or_zone",
+      "parentId": "mercury",
+      "region": "Меркурий / «Мирный»",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.117,
+          "y": 0.365
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "mercury",
+          "label": "Связанный объект"
+        },
+        {
+          "targetId": "mercury_2",
+          "label": "Связанный объект"
+        },
+        {
+          "targetId": "hermes_commerc",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "mercury_2",
+      "name": "«Меркурий-2»",
+      "type": "station_or_ship",
+      "parentId": "mercury",
+      "region": "Меркурий / орбита",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.1,
+          "y": 0.596
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "mercury",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "hermes_commerc",
+      "name": "«Гермес-Коммерц»",
+      "type": "station_or_ship",
+      "parentId": "mercury",
+      "region": "Меркурий / орбита",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.134,
+          "y": 0.596
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "mercury",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "shanghai_44",
+      "name": "«Шанхай-44»",
+      "type": "settlement_or_zone",
+      "region": "Орбита / космические поселения",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.417,
+          "y": 0.269
+        },
+        "positionKind": "schematic"
+      },
+      "relations": []
+    },
+    {
+      "id": "vesta",
+      "name": "Веста",
+      "type": "celestial_body",
+      "region": "Астероидный пояс",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.417,
+          "y": 0.654
+        },
+        "positionKind": "schematic"
+      },
+      "relations": []
+    },
+    {
+      "id": "vesta_3",
+      "name": "Веста-3",
+      "type": "sector_or_cluster",
+      "region": "Астероидный пояс / окрестности Весты",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.483,
+          "y": 0.5
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "vesta",
+          "label": "Связанный объект"
+        },
+        {
+          "targetId": "kibalchich",
+          "label": "Связанный объект"
+        },
+        {
+          "targetId": "vesta_3cet",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "kibalchich",
+      "name": "«Кибальчич»",
+      "type": "settlement_or_zone",
+      "parentId": "vesta_3",
+      "region": "Веста-3",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.45,
+          "y": 0.596
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "vesta_3",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "vesta_3cet",
+      "name": "Веста-3Цет",
+      "type": "sector_or_cluster",
+      "parentId": "vesta_3",
+      "region": "Веста-3",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.52,
+          "y": 0.596
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "vesta_3",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "jupiter",
+      "name": "Юпитер",
+      "type": "celestial_body",
+      "region": "Система Юпитера",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.583,
+          "y": 0.481
+        },
+        "positionKind": "schematic"
+      },
+      "relations": []
+    },
+    {
+      "id": "medusa",
+      "name": "«Медуза»",
+      "type": "station_or_ship",
+      "parentId": "jupiter",
+      "region": "Система Юпитера",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "jupiter",
+        "position": {
+          "x": 0.3,
+          "y": 0.7
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "jupiter",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "io",
+      "name": "Ио",
+      "type": "celestial_body",
+      "parentId": "jupiter",
+      "region": "Система Юпитера",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "jupiter",
+        "position": {
+          "x": 0.2,
+          "y": 0.333
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "jupiter",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "europa",
+      "name": "Европа",
+      "type": "celestial_body",
+      "parentId": "jupiter",
+      "region": "Система Юпитера",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "jupiter",
+        "position": {
+          "x": 0.8,
+          "y": 0.333
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "alien_server_europa",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "alien_server_europa",
+      "name": "Сервер Чужого на Европе",
+      "type": "station_or_ship",
+      "parentId": "europa",
+      "region": "Система Юпитера / Европа",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "jupiter",
+        "position": {
+          "x": 0.8,
+          "y": 0.267
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "europa",
+          "label": "Связанный объект"
+        },
+        {
+          "targetId": "ganymede_server",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "ganymede",
+      "name": "Ганимед",
+      "type": "celestial_body",
+      "parentId": "jupiter",
+      "region": "Система Юпитера",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "jupiter",
+        "position": {
+          "x": 0.5,
+          "y": 0.833
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "ganymede_server",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "ganymede_server",
+      "name": "Ганимедский серверный узел",
+      "type": "station_or_ship",
+      "parentId": "ganymede",
+      "region": "Система Юпитера / Ганимед",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "jupiter",
+        "position": {
+          "x": 0.45,
+          "y": 0.767
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "ganymede",
+          "label": "Связанный объект"
+        },
+        {
+          "targetId": "alien_server_europa",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "saturn",
+      "name": "Сатурн",
+      "type": "celestial_body",
+      "region": "Система Сатурна",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.733,
+          "y": 0.481
+        },
+        "positionKind": "schematic"
+      },
+      "relations": []
+    },
+    {
+      "id": "fitinghof_zone",
+      "name": "Предполагаемая зона Фитингофа (Система Сатурна)",
+      "type": "plan_or_hypothesis",
+      "parentId": "saturn",
+      "region": "Система Сатурна",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.733,
+          "y": 0.308
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "saturn",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "metaview",
+      "name": "МетаВеб",
+      "type": "network_or_psychic_object",
+      "region": "Сетевые и психические области",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.917,
+          "y": 0.288
+        },
+        "positionKind": "schematic"
+      },
+      "relations": []
+    },
+    {
+      "id": "gluon_grid",
+      "name": "Глюонная решётка",
+      "type": "network_or_psychic_object",
+      "region": "Сетевые и психические области",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.917,
+          "y": 0.481
+        },
+        "positionKind": "schematic"
+      },
+      "relations": []
+    },
+    {
+      "id": "the_entry",
+      "name": "«Вход» / юпитерианский психический узел",
+      "type": "network_or_psychic_object",
+      "parentId": "jupiter",
+      "region": "Сетевые и психические области / связан с Юпитером",
+      "status": "UNVERIFIED / OPEN",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.917,
+          "y": 0.673
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "jupiter",
+          "label": "Связанный объект"
+        }
+      ]
+    }
+  ]
+}
