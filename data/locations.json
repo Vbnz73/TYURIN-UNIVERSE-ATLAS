@@ -520,6 +520,47 @@
           "label": "Связанный объект"
         }
       ]
+    },
+    {
+      "id": "earth",
+      "name": "Земля",
+      "type": "celestial_body",
+      "region": "Земля",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.603,
+          "y": 0.45
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "earth_12",
+          "label": "Связанный объект"
+        }
+      ]
+    },
+    {
+      "id": "earth_12",
+      "name": "«Земля-12»",
+      "type": "settlement_or_zone",
+      "parentId": "earth",
+      "region": "Земля / закрытая зона",
+      "map": {
+        "view": "solar_system",
+        "position": {
+          "x": 0.637,
+          "y": 0.466
+        },
+        "positionKind": "schematic"
+      },
+      "relations": [
+        {
+          "targetId": "earth",
+          "label": "Связанный объект"
+        }
+      ]
     }
   ]
 }
