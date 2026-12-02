@@ -389,7 +389,7 @@ function drawSolarSystem(svg) {
   sunLabel.textContent = 'Солнце';
   svg.appendChild(sunLabel);
 
-  [105, 185, 275, 375, 485].forEach((r) => {
+  [105, 145, 185, 275, 375, 485].forEach((r) => {
     const ring = document.createElementNS(SVG_NS, 'ellipse');
     ring.setAttribute('cx', cx);
     ring.setAttribute('cy', cy);
