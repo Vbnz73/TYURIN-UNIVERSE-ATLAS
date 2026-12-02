@@ -110,11 +110,41 @@ function loadData() {
 function init() {
   // Единый обработчик на SVG: выбор работает при нажатии на маркер,
   // его фигуру, подпись или прозрачную область попадания.
-  els.svg.addEventListener('click', (event) => {
-    const marker = event.target.closest && event.target.closest('g.marker');
-    if (marker && els.svg.contains(marker) && marker.dataset.id) {
-      selectLocation(marker.dataset.id);
+  const activateMarkerFromEvent = (event) => {
+    let node = event.target;
+    while (node && node !== els.svg) {
+      if (node.classList && node.classList.contains('marker') && node.dataset.id) {
+        selectLocation(node.dataset.id);
+        return true;
+      }
+      node = node.parentNode;
     }
+
+    // Запасной способ: ищем ближайший маркер по экранным координатам.
+    // Это помогает, если браузер отдаёт событие не тому SVG-подэлементу.
+    const markers = [...els.svg.querySelectorAll('g.marker')];
+    let nearest = null;
+    let nearestDistance = Infinity;
+    markers.forEach((marker) => {
+      const rect = marker.getBoundingClientRect();
+      const x = Math.max(rect.left, Math.min(event.clientX, rect.right));
+      const y = Math.max(rect.top, Math.min(event.clientY, rect.bottom));
+      const distance = Math.hypot(event.clientX - x, event.clientY - y);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearest = marker;
+      }
+    });
+    if (nearest && nearestDistance <= 28 && nearest.dataset.id) {
+      selectLocation(nearest.dataset.id);
+      return true;
+    }
+    return false;
+  };
+
+  els.svg.addEventListener('click', activateMarkerFromEvent);
+  els.svg.addEventListener('pointerup', (event) => {
+    if (event.pointerType === 'touch') activateMarkerFromEvent(event);
   });
   loadData();
 }
